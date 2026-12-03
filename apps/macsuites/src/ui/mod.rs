@@ -28,6 +28,7 @@ const ICON_MACKEYS: &[u8] = include_bytes!("../../assets/icons/mackeys.png");
 const ICON_MACTUNES: &[u8] = include_bytes!("../../assets/icons/mactunes.png");
 const ICON_MACSWEEP: &[u8] = include_bytes!("../../assets/icons/macsweep.png");
 const ICON_MACBAR: &[u8] = include_bytes!("../../assets/icons/macbar.png");
+const ICON_MACFILES: &[u8] = include_bytes!("../../assets/icons/macfiles.png");
 
 fn base64_encode(input: &[u8]) -> String {
     const TABLE: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
@@ -52,6 +53,7 @@ fn embedded_icons_json() -> String {
         ("mactunes", ICON_MACTUNES),
         ("macsweep", ICON_MACSWEEP),
         ("macbar", ICON_MACBAR),
+        ("macfiles", ICON_MACFILES),
     ];
     let mut map = serde_json::Map::new();
     for (id, bytes) in entries {

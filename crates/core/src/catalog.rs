@@ -171,6 +171,25 @@ pub const SUITE_APPS: &[SuiteApp] = &[
         ],
         foundation_stage: "Liquid Glass Foundation",
     },
+    SuiteApp {
+        id: "macfiles",
+        name: "MacFiles",
+        tagline: "Dual-pane Liquid Glass commander & SharePoint/OneDrive bridge",
+        description: "Native macOS Liquid Glass dual-pane file commander (FileZilla+) with directory diff & smart sync, batch-first Inbound Inbox, configurable multi-AI launchers (Antigravity, Claude Code, Codex, OpenCode), live FileProvider cloud sync status, and verified Windows → Server handoff scripts.",
+        category: AppCategory::Productivity,
+        repo: "skyjuice/MacFiles",
+        bundle_name: "MacFiles",
+        bundle_id: "com.macfiles.app",
+        former_bundle_ids: &["dev.macfiles.app"],
+        accent_light: "#0D9488",
+        accent_dark: "#2DD4BF",
+        highlights: &[
+            "Dual-pane commander with tabs, drag-and-drop, directory diff & smart sync",
+            "Airtight SharePoint/OneDrive bridge with SHA-256 manifests & Windows .ps1 handoff",
+            "Compact batch Inbound Inbox & configurable AI launchers (Antigravity, Codex, OpenCode, Claude)",
+        ],
+        foundation_stage: "Liquid Glass Foundation",
+    },
 ];
 
 pub fn find_app(id: &str) -> Option<&'static SuiteApp> {
@@ -194,6 +213,6 @@ mod tests {
             );
             assert!(app.repo.contains('/'));
         }
-        assert_eq!(SUITE_APPS.len(), 5);
+        assert_eq!(SUITE_APPS.len(), 6);
     }
 }

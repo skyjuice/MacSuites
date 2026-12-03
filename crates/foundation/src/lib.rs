@@ -1,6 +1,6 @@
 //! Shared native macOS Liquid Glass foundation for the MacSuites ecosystem.
 //!
-//! Every MacSuites app (`MacMouse`, `MacKeys`, `MacTunes`, `MacSweep`, `MacBar`, and the
+//! Every MacSuites app (`MacMouse`, `MacKeys`, `MacTunes`, `MacSweep`, `MacBar`, `MacFiles`, and the
 //! `MacSuites` Launcher itself) can depend on this crate to share:
 //! - Unified Liquid / Frosted Glass window chrome (`window`)
 //! - Shared theme tokens & appearance state (`theme`)

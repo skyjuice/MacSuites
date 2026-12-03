@@ -5,7 +5,7 @@ edition.workspace = true
 authors.workspace = true
 license.workspace = true
 repository.workspace = true
-description = "MacSuites Single Launcher — install, verify, update, and open MacMouse, MacKeys, MacTunes, MacSweep, and MacBar"
+description = "MacSuites Single Launcher — install, verify, update, and open MacMouse, MacKeys, MacTunes, MacSweep, MacBar, and MacFiles"
 
 [[bin]]
 name = "macsuites"

@@ -30,7 +30,7 @@ pub fn default_announcements() -> Vec<Notice> {
         Notice {
             id: "macsuites-single-launcher-launch-2026-12".to_string(),
             title: "Welcome to MacSuites Launcher".to_string(),
-            body: "One native Liquid Glass hub to install, verify with SHA-256, update, and open MacMouse, MacKeys, MacTunes, MacSweep, and MacBar—from the window or right from your macOS Menu Bar.".to_string(),
+            body: "One native Liquid Glass hub to install, verify with SHA-256, update, and open MacMouse, MacKeys, MacTunes, MacSweep, MacBar, and MacFiles—from the window or right from your macOS Menu Bar.".to_string(),
             link: None,
             published_at: "2026-12-03T00:00:00Z".to_string(),
             pinned_banner: false,

@@ -2,7 +2,7 @@
 
 **One native macOS Liquid Glass launcher and shared foundation for all MacSuites apps.**
 
-Inspired by [ArtCraft Launcher](https://github.com/storytold/craft-launcher) and `craft-libs`, **MacSuites** brings together **MacMouse**, **MacKeys**, **MacTunes**, **MacSweep**, and **MacBar** under one clean Rust workspace:
+Inspired by [ArtCraft Launcher](https://github.com/storytold/craft-launcher) and `craft-libs`, **MacSuites** brings together **MacMouse**, **MacKeys**, **MacTunes**, **MacSweep**, **MacBar**, and **MacFiles** under one clean Rust workspace:
 
 > **A fresh foundation for the MacSuites apps**  
 > We're rebuilding all MacSuites apps on a shared foundation, so they look and feel the same and get better together. It's a big job, and it has taken longer than we hoped. Thank you for your patience while we get there. Right now we're focused on making every app steady and reliable on the new foundation. If something seems off along the way, it's being worked on, and the next update should bring it closer.
@@ -16,7 +16,7 @@ Inspired by [ArtCraft Launcher](https://github.com/storytold/craft-launcher) and
 
 ## Features
 
-- **One-Click Install & Update** — Monitors GitHub Releases for `MacMouse`, `MacKeys`, `MacTunes`, `MacSweep`, and `MacBar`, chooses the right macOS package for your Mac (`arm64-notarized.dmg` → `arm64.dmg` → `universal.dmg` → `.dmg`), verifies `SHA256SUMS.txt`, mounts the `.dmg`, validates `CFBundleIdentifier`, and installs atomically with rollback.
+- **One-Click Install & Update** — Monitors GitHub Releases for `MacMouse`, `MacKeys`, `MacTunes`, `MacSweep`, `MacBar`, and `MacFiles`, chooses the right macOS package for your Mac (`arm64-notarized.dmg` → `arm64.dmg` → `universal.dmg` → `.dmg`), verifies `SHA256SUMS.txt`, mounts the `.dmg`, validates `CFBundleIdentifier`, and installs atomically with rollback.
 - **Live Bundle Detection** — Auto-detects installed `.app` bundles in `/Applications` and `~/Applications` via `Contents/Info.plist`, plus live running status.
 - **Architectural Grid & Table Views** — Switch between a joined Swiss hairline card grid and a clean table view in Dark obsidian or Light editorial alabaster, over native macOS `NSVisualEffectView` Liquid / Frosted Glass.
 - **Menu Bar Quick-Launcher** — Lives quietly in the macOS Menu Bar to launch any suite app in one click or check for updates.

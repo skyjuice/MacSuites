@@ -5,7 +5,7 @@ edition.workspace = true
 authors.workspace = true
 license.workspace = true
 repository.workspace = true
-description = "Shared native macOS Liquid Glass foundation for all MacSuites apps (MacMouse, MacKeys, MacTunes, MacSweep, MacBar)"
+description = "Shared native macOS Liquid Glass foundation for all MacSuites apps (MacMouse, MacKeys, MacTunes, MacSweep, MacBar, MacFiles)"
 
 [dependencies]
 dirs.workspace = true
