@@ -1,0 +1,1616 @@
+<!doctype html>
+<html lang="en" data-surface="liquid" data-tone="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>MacSuites Launcher</title>
+<style>
+/*__MACSUITES_FOUNDATION_CSS__*/
+
+/* ── ArtCraft-inspired Architectural Swiss Grid + MacSuites Liquid Glass ── */
+:root {
+  --ac-bg: rgba(244, 243, 239, calc(0.56 + var(--ms-op) * 0.42));
+  --ac-surface: rgba(252, 251, 248, calc(0.62 + var(--ms-op) * 0.36));
+  --ac-surface-hover: rgba(255, 255, 255, calc(0.76 + var(--ms-op) * 0.22));
+  --ac-sunken: rgba(17, 18, 22, 0.045);
+  --ac-line: rgba(17, 18, 22, 0.14);
+  --ac-line-soft: rgba(17, 18, 22, 0.085);
+  --ac-ink: #17181c;
+  --ac-ink-strong: #0c0d10;
+  --ac-muted: #5b5e67;
+  --ac-faint: #7c808b;
+  --ac-invert-bg: #111216;
+  --ac-invert-fg: #f7f6f2;
+  --ac-panel: rgba(248, 247, 244, 0.96);
+
+  --ac-ok-fg: #047857;
+  --ac-ok-bd: rgba(5, 150, 105, 0.42);
+  --ac-ok-bg: rgba(16, 185, 129, 0.08);
+  --ac-warn-fg: #b45309;
+  --ac-warn-bd: rgba(217, 119, 6, 0.45);
+  --ac-warn-bg: rgba(245, 158, 11, 0.09);
+  --ac-info-fg: #1d4ed8;
+  --ac-info-bd: rgba(37, 99, 235, 0.38);
+  --ac-info-bg: rgba(37, 99, 235, 0.08);
+  --ac-danger-fg: #b91c1c;
+  --ac-danger-bd: rgba(220, 38, 38, 0.40);
+  --ac-danger-bg: rgba(220, 38, 38, 0.09);
+}
+
+html[data-tone="dark"] {
+  --ac-bg: rgba(11, 12, 15, calc(0.56 + var(--ms-op) * 0.42));
+  --ac-surface: rgba(16, 17, 22, calc(0.62 + var(--ms-op) * 0.36));
+  --ac-surface-hover: rgba(24, 26, 33, calc(0.74 + var(--ms-op) * 0.24));
+  --ac-sunken: rgba(255, 255, 255, 0.045);
+  --ac-line: rgba(255, 255, 255, 0.13);
+  --ac-line-soft: rgba(255, 255, 255, 0.075);
+  --ac-ink: #e5e7ee;
+  --ac-ink-strong: #ffffff;
+  --ac-muted: #9a9fab;
+  --ac-faint: #6f7480;
+  --ac-invert-bg: #f3f4f6;
+  --ac-invert-fg: #0b0c0f;
+  --ac-panel: rgba(17, 19, 25, 0.97);
+
+  --ac-ok-fg: #34d399;
+  --ac-ok-bd: rgba(52, 211, 153, 0.36);
+  --ac-ok-bg: rgba(16, 185, 129, 0.08);
+  --ac-warn-fg: #fbbf24;
+  --ac-warn-bd: rgba(251, 191, 36, 0.42);
+  --ac-warn-bg: rgba(245, 158, 11, 0.09);
+  --ac-info-fg: #60a5fa;
+  --ac-info-bd: rgba(96, 165, 250, 0.38);
+  --ac-info-bg: rgba(59, 130, 246, 0.09);
+  --ac-danger-fg: #f87171;
+  --ac-danger-bd: rgba(248, 113, 113, 0.40);
+  --ac-danger-bg: rgba(239, 68, 68, 0.10);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: transparent;
+  color: var(--ac-ink);
+  font: 13px/1.45 var(--ms-font-sans);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--ac-bg);
+}
+
+/* ── Top Architectural Header Bar ── */
+.topbar {
+  height: 48px;
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--ac-line);
+  background: var(--ac-surface);
+  flex-shrink: 0;
+}
+
+.tb-brand {
+  display: flex;
+  align-items: center;
+  padding: 0 18px 0 84px;
+  border-right: 1px solid var(--ac-line);
+  gap: 9px;
+}
+.wordmark {
+  font-size: 13.5px;
+  font-weight: 850;
+  letter-spacing: 0.14em;
+  color: var(--ac-ink-strong);
+}
+
+.tb-suite {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  flex: 1;
+  min-width: 0;
+}
+.badge-invert {
+  padding: 3px 8px;
+  background: var(--ac-invert-bg);
+  color: var(--ac-invert-fg);
+  font: 700 10.5px/1 var(--ms-font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.suite-sub {
+  font: 500 11px/1 var(--ms-font-mono);
+  letter-spacing: 0.1em;
+  color: var(--ac-muted);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tb-right {
+  display: flex;
+  align-items: stretch;
+}
+.tb-cell {
+  display: flex;
+  align-items: center;
+  border-left: 1px solid var(--ac-line);
+}
+
+.mode-switch {
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  gap: 2px;
+}
+.mode-btn {
+  height: 24px;
+  padding: 0 9px;
+  border: none;
+  background: transparent;
+  color: var(--ac-muted);
+  font: 700 10.5px/1 var(--ms-font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.mode-btn:hover { color: var(--ac-ink-strong); }
+.mode-btn.active {
+  background: var(--ac-invert-bg);
+  color: var(--ac-invert-fg);
+}
+
+.tb-icon-btn {
+  position: relative;
+  width: 44px;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: var(--ac-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 120ms, color 120ms;
+}
+.tb-icon-btn:hover { background: var(--ac-sunken); color: var(--ac-ink-strong); }
+.tb-icon-btn.active { background: var(--ac-invert-bg); color: var(--ac-invert-fg); }
+
+.bell-count {
+  position: absolute;
+  top: 8px;
+  right: 7px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  background: #3b82f6;
+  color: #fff;
+  font: 700 9.5px/14px var(--ms-font-mono);
+  text-align: center;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinning svg { animation: spin 0.85s linear infinite; }
+
+/* ── Main Content Scroll Area ── */
+.main-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.main-scroll::-webkit-scrollbar { width: 7px; }
+.main-scroll::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.28); }
+
+/* ── Compact Architectural Foundation Notice Strip ── */
+.notice-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 1px solid var(--ac-line);
+  border-left: 3px solid #3b82f6;
+  background: var(--ac-surface);
+}
+.notice-tag {
+  flex-shrink: 0;
+  padding: 2px 6px;
+  border: 1px solid var(--ac-info-bd);
+  background: var(--ac-info-bg);
+  color: var(--ac-info-fg);
+  font: 700 10px/1.2 var(--ms-font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.notice-strip-text {
+  flex: 1;
+  min-width: 0;
+}
+.notice-strip-title {
+  font-size: 12.8px;
+  font-weight: 680;
+  color: var(--ac-ink-strong);
+  margin: 0 0 2px;
+}
+.notice-strip-body {
+  font-size: 12px;
+  line-height: 1.48;
+  color: var(--ac-muted);
+  margin: 0;
+}
+.strip-close {
+  border: none;
+  background: transparent;
+  color: var(--ac-faint);
+  cursor: pointer;
+  padding: 2px 4px;
+  font-size: 13px;
+}
+.strip-close:hover { color: var(--ac-ink-strong); }
+
+/* ── Controls Row (Exact ArtCraft Hairline Filter Tabs + Sort + Search + Action) ── */
+.controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-strip {
+  display: inline-flex;
+  border: 1px solid var(--ac-line);
+  background: var(--ac-surface);
+}
+.filter-tab {
+  height: 32px;
+  padding: 0 12px;
+  border: none;
+  border-right: 1px solid var(--ac-line);
+  background: transparent;
+  color: var(--ac-muted);
+  font: 650 10.5px/1 var(--ms-font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.filter-tab:last-child { border-right: none; }
+.filter-tab:hover { background: var(--ac-sunken); color: var(--ac-ink-strong); }
+.filter-tab.active {
+  background: var(--ac-invert-bg);
+  color: var(--ac-invert-fg);
+}
+.filter-num { opacity: 0.72; }
+.filter-tab.has-updates .filter-num { color: var(--ac-warn-fg); opacity: 1; }
+.filter-tab.active .filter-num { color: inherit; opacity: 0.78; }
+
+.controls-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sort-label {
+  font: 600 10.5px/1 var(--ms-font-mono);
+  letter-spacing: 0.08em;
+  color: var(--ac-faint);
+  text-transform: uppercase;
+}
+.ac-select, .ac-input {
+  height: 32px;
+  border: 1px solid var(--ac-line);
+  background: var(--ac-surface);
+  color: var(--ac-ink-strong);
+  font: 12px var(--ms-font-sans);
+  padding: 0 10px;
+  outline: none;
+}
+.ac-input { width: 175px; }
+.ac-input::placeholder { color: var(--ac-faint); }
+.ac-input:focus, .ac-select:focus { border-color: var(--ac-ink-strong); }
+
+.ac-cta-top {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--ac-line);
+  background: var(--ac-invert-bg);
+  color: var(--ac-invert-fg);
+  font: 700 10.5px/1 var(--ms-font-mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.ac-cta-top:hover { opacity: 0.9; }
+.ac-cta-top.muted-cta {
+  background: var(--ac-surface);
+  color: var(--ac-ink);
+}
+.ac-cta-top.muted-cta:hover { background: var(--ac-sunken); }
+
+/* ── Section Heading ── */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 600 10.5px/1 var(--ms-font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ac-faint);
+  padding-top: 2px;
+}
+
+/* ── Joined Architectural Grid (ArtCraft Signature!) ── */
+.ac-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--ac-line);
+  border: 1px solid var(--ac-line);
+}
+@media (max-width: 900px) {
+  .ac-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 580px) {
+  .ac-grid { grid-template-columns: 1fr; }
+}
+
+.ac-card {
+  background: var(--ac-surface);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: background 140ms;
+}
+.ac-card:hover { background: var(--ac-surface-hover); }
+
+.ac-card-bar {
+  height: 36px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--ac-line-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 19px;
+  padding: 0 5px;
+  font: 800 10.5px/1 var(--ms-font-mono);
+  color: #0b0c0f;
+}
+.card-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mono-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--ac-faint);
+  font: 600 10px/1 var(--ms-font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.mono-link:hover { color: var(--ac-ink-strong); }
+
+.ac-card-body {
+  padding: 15px 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.card-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+.real-icon {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.32));
+}
+
+.app-title {
+  font-size: 18.5px;
+  font-weight: 760;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--ac-ink-strong);
+  margin: 0;
+}
+.app-tagline {
+  font-size: 12.2px;
+  color: var(--ac-ink);
+  opacity: 0.84;
+  margin: 4px 0 0;
+  line-height: 1.38;
+}
+.app-subline {
+  font-size: 11px;
+  color: var(--ac-faint);
+  margin: 3px 0 0;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ac-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 7px;
+  border: 1px solid var(--ac-line);
+  font: 700 9.8px/1.1 var(--ms-font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ac-status.ok { border-color: var(--ac-ok-bd); background: var(--ac-ok-bg); color: var(--ac-ok-fg); }
+.ac-status.warn { border-color: var(--ac-warn-bd); background: var(--ac-warn-bg); color: var(--ac-warn-fg); }
+.ac-status.info { border-color: var(--ac-info-bd); background: var(--ac-info-bg); color: var(--ac-info-fg); }
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ac-ok-fg);
+}
+
+.ver-line {
+  font-size: 11.5px;
+  color: var(--ac-muted);
+  font-family: var(--ms-font-mono);
+}
+
+.prog-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.prog-track {
+  height: 3px;
+  background: var(--ac-line);
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  background: #3b82f6;
+  transition: width 140ms linear;
+}
+.prog-text {
+  font: 11px var(--ms-font-mono);
+  color: var(--ac-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-foot {
+  margin-top: auto;
+  display: flex;
+  gap: 6px;
+  padding-top: 2px;
+}
+.ac-btn {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--ac-line);
+  background: transparent;
+  color: var(--ac-ink-strong);
+  font: 700 10.5px/1 var(--ms-font-mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.ac-btn:hover { background: var(--ac-sunken); }
+.ac-btn.grow { flex: 1; }
+.ac-btn.solid {
+  background: var(--ac-invert-bg);
+  color: var(--ac-invert-fg);
+  border-color: var(--ac-invert-bg);
+}
+.ac-btn.solid:hover { opacity: 0.88; }
+.ac-btn.danger {
+  border-color: var(--ac-danger-bd);
+  background: var(--ac-danger-bg);
+  color: var(--ac-danger-fg);
+}
+.ac-btn.square { width: 32px; padding: 0; }
+
+/* Fill blank cells in a 3-column grid cleanly */
+.ac-grid-filler {
+  background: var(--ac-bg);
+}
+
+/* ── Table View (Exact ArtCraft Table Style) ── */
+.ac-table-wrap {
+  border: 1px solid var(--ac-line);
+  background: var(--ac-surface);
+  overflow-x: auto;
+}
+table.ac-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.ac-table th {
+  text-align: left;
+  padding: 10px 14px;
+  font: 650 10px/1 var(--ms-font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ac-faint);
+  border-bottom: 1px solid var(--ac-line);
+}
+.ac-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--ac-line-soft);
+  vertical-align: middle;
+}
+.ac-table tbody tr:last-child td { border-bottom: none; }
+.ac-table tbody tr { cursor: pointer; }
+.ac-table tbody tr:hover { background: var(--ac-sunken); }
+
+.tbl-app {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.tbl-icon {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* ── Bottom Status Bar (Exact ArtCraft Footer) ── */
+.statusbar {
+  height: 30px;
+  padding: 0 18px;
+  border-top: 1px solid var(--ac-line);
+  background: var(--ac-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font: 600 10px/1 var(--ms-font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ac-faint);
+  flex-shrink: 0;
+}
+.statusbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ── Overlays: Details Drawer, Announcements Bell Popover, Settings & Confirm Modals ── */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 6, 10, 0.55);
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms;
+}
+.backdrop.open { opacity: 1; pointer-events: auto; }
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 430px;
+  max-width: 92vw;
+  background: var(--ac-panel);
+  border-left: 1px solid var(--ac-line);
+  z-index: 50;
+  transform: translateX(100%);
+  transition: transform 190ms cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+}
+.drawer.open { transform: translateX(0); }
+.drawer-head {
+  padding: 18px;
+  border-bottom: 1px solid var(--ac-line);
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.drawer-foot {
+  padding: 12px 18px;
+  border-top: 1px solid var(--ac-line);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sec-h {
+  margin: 0 0 7px;
+  font: 700 10px/1 var(--ms-font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ac-faint);
+}
+.kv {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: 6px 10px;
+  font-size: 11.8px;
+}
+.kv-k { color: var(--ac-faint); font-family: var(--ms-font-mono); font-size: 10.5px; text-transform: uppercase; }
+.kv-v { color: var(--ac-ink-strong); font-family: var(--ms-font-mono); font-size: 11.2px; word-break: break-all; }
+.notes-box {
+  padding: 10px 12px;
+  border: 1px solid var(--ac-line);
+  background: var(--ac-sunken);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  max-height: 180px;
+  overflow-y: auto;
+  user-select: text;
+}
+
+.popover {
+  position: fixed;
+  top: 48px;
+  right: 12px;
+  width: 380px;
+  max-width: calc(100vw - 24px);
+  max-height: 440px;
+  border: 1px solid var(--ac-line);
+  background: var(--ac-panel);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+  z-index: 60;
+  display: none;
+  flex-direction: column;
+}
+.popover.open { display: flex; }
+.popover-head {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--ac-line);
+  display: flex;
+  justify-content: space-between;
+  font: 700 10.5px/1 var(--ms-font-mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.popover-list {
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.notice-item {
+  padding: 11px 12px;
+  border: 1px solid var(--ac-line);
+  background: var(--ac-sunken);
+}
+.notice-item.unread { border-left: 3px solid #3b82f6; }
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -48%) scale(0.98);
+  width: 460px;
+  max-width: 92vw;
+  border: 1px solid var(--ac-line);
+  background: var(--ac-panel);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+  z-index: 70;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 150ms;
+}
+.modal.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
+.modal-head {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--ac-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 700 11px/1 var(--ms-font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.modal-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+.s-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.s-label { font-size: 12.8px; font-weight: 600; color: var(--ac-ink-strong); }
+.s-sub { font-size: 11.2px; color: var(--ac-muted); margin-top: 1px; }
+
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--ac-line);
+}
+.seg button {
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  border-right: 1px solid var(--ac-line);
+  background: transparent;
+  color: var(--ac-muted);
+  font: 650 10.5px/1 var(--ms-font-mono);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.seg button:last-child { border-right: none; }
+.seg button.active { background: var(--ac-invert-bg); color: var(--ac-invert-fg); }
+
+.sw {
+  width: 36px;
+  height: 20px;
+  border: 1px solid var(--ac-line);
+  background: var(--ac-sunken);
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.sw::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  background: var(--ac-muted);
+  transition: transform 140ms, background 140ms;
+}
+.sw.on { background: var(--ac-invert-bg); border-color: var(--ac-invert-bg); }
+.sw.on::after { transform: translateX(16px); background: var(--ac-invert-fg); }
+
+.toast {
+  position: fixed;
+  bottom: 38px;
+  right: 18px;
+  padding: 9px 13px;
+  border: 1px solid var(--ac-line);
+  background: var(--ac-panel);
+  color: var(--ac-ink-strong);
+  font: 600 11.5px var(--ms-font-mono);
+  z-index: 90;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: all 150ms;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.toast.error { border-color: var(--ac-danger-bd); color: var(--ac-danger-fg); }
+
+.empty-box {
+  padding: 40px 20px;
+  text-align: center;
+  border: 1px solid var(--ac-line);
+  color: var(--ac-muted);
+  font: 12px var(--ms-font-mono);
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- Architectural Top Header Bar -->
+  <header class="topbar" id="titlebar">
+    <div class="tb-brand">
+      <span class="wordmark">MACSUITES</span>
+    </div>
+    <div class="tb-suite">
+      <span class="badge-invert">LAUNCHER</span>
+      <span class="suite-sub" id="suiteSub">MACSUITES APP SUITE</span>
+    </div>
+    <div class="tb-right">
+      <div class="tb-cell mode-switch" role="group" aria-label="View mode">
+        <button class="mode-btn active" id="btnViewGrid">GRID</button>
+        <button class="mode-btn" id="btnViewTable">TABLE</button>
+      </div>
+      <div class="tb-cell">
+        <button class="tb-icon-btn" id="btnBell" title="Announcements">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="bell-count" id="bellBadge" style="display:none">0</span>
+        </button>
+      </div>
+      <div class="tb-cell">
+        <button class="tb-icon-btn" id="btnRefresh" title="Check GitHub Releases">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/>
+          </svg>
+        </button>
+      </div>
+      <div class="tb-cell">
+        <button class="tb-icon-btn" id="btnSettings" title="Settings">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-scroll">
+    <!-- Compact Foundation Notice Strip -->
+    <section class="notice-strip" id="foundationBanner" style="display:none">
+      <span class="notice-tag">FOUNDATION</span>
+      <div class="notice-strip-text">
+        <div class="notice-strip-title" id="bannerTitle">A fresh foundation for the MacSuites apps</div>
+        <p class="notice-strip-body" id="bannerBody"></p>
+      </div>
+      <button class="strip-close" id="btnDismissBanner" title="Dismiss">✕</button>
+    </section>
+
+    <!-- Hairline Controls Row -->
+    <section class="controls-row">
+      <div class="filter-strip" id="filterPills">
+        <button class="filter-tab active" data-filter="all">ALL <span class="filter-num" id="cntAll">0</span></button>
+        <button class="filter-tab" data-filter="installed">INSTALLED <span class="filter-num" id="cntInstalled">0</span></button>
+        <button class="filter-tab" data-filter="updates" id="tabUpdates">UPDATES <span class="filter-num" id="cntUpdates">0</span></button>
+        <button class="filter-tab" data-filter="available">NOT INSTALLED <span class="filter-num" id="cntAvailable">0</span></button>
+      </div>
+
+      <div class="controls-right">
+        <span class="sort-label">SORT</span>
+        <select class="ac-select" id="sortSelect">
+          <option value="default">Suite order</option>
+          <option value="name">Name (A–Z)</option>
+          <option value="status">Status</option>
+          <option value="category">Category</option>
+        </select>
+        <input class="ac-input" id="searchInput" type="search" placeholder="Search apps">
+        <button class="ac-cta-top muted-cta" id="btnTopAction">CHECK UPDATES</button>
+      </div>
+    </section>
+
+    <!-- Section Header -->
+    <div class="section-head">
+      <span>01 / MACSUITES APPS</span>
+      <span id="visibleCountLabel">5 APPS</span>
+    </div>
+
+    <!-- Joined Grid / Table Container -->
+    <section id="catalogRoot"></section>
+  </main>
+
+  <!-- Architectural Status Footer -->
+  <footer class="statusbar">
+    <span id="footerLeft">5 OF 5 INSTALLED · GITHUB</span>
+    <div class="statusbar-right">
+      <button class="mono-link" id="btnFooterGithub">GITHUB ↗</button>
+      <span id="footerArch">INSTALLING FOR MACOS (APPLE SILICON)</span>
+    </div>
+  </footer>
+</div>
+
+<!-- Announcements Popover -->
+<div class="popover" id="bellPopover">
+  <div class="popover-head">
+    <span>Announcements</span>
+    <span style="color:var(--ac-faint)">MacSuites</span>
+  </div>
+  <div class="popover-list" id="popoverList"></div>
+</div>
+
+<!-- Backdrop -->
+<div class="backdrop" id="backdrop"></div>
+
+<!-- Details Drawer -->
+<aside class="drawer" id="detailsDrawer">
+  <div class="drawer-head" id="drawerHeader"></div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFooter"></div>
+</aside>
+
+<!-- Settings Modal -->
+<div class="modal" id="settingsModal" role="dialog" aria-label="Settings">
+  <div class="modal-head">
+    <span>MacSuites Settings</span>
+    <button class="ac-btn" style="height:24px" id="btnCloseSettings">Done</button>
+  </div>
+  <div class="modal-body">
+    <div class="s-row">
+      <div>
+        <div class="s-label">Glass Surface</div>
+        <div class="s-sub">Shared MacSuites Liquid or Frosted material</div>
+      </div>
+      <div class="seg" id="segSurface">
+        <button data-surface="liquid">Liquid</button>
+        <button data-surface="frosted">Frosted</button>
+      </div>
+    </div>
+    <div class="s-row">
+      <div>
+        <div class="s-label">Appearance</div>
+        <div class="s-sub">Dark obsidian or light editorial alabaster</div>
+      </div>
+      <div class="seg" id="segAppearance">
+        <button data-appearance="system">System</button>
+        <button data-appearance="light">Light</button>
+        <button data-appearance="dark">Dark</button>
+      </div>
+    </div>
+    <div class="s-row">
+      <div>
+        <div class="s-label">Glass Opacity</div>
+        <div class="s-sub">Desktop vibrancy behind the launcher</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <input type="range" id="opacityRange" min="20" max="95" value="68" style="width:110px;accent-color:#3b82f6">
+        <span id="opacityVal" style="font:11px var(--ms-font-mono);width:34px;text-align:right">68%</span>
+      </div>
+    </div>
+    <div class="s-row">
+      <div>
+        <div class="s-label">Install Folder</div>
+        <div class="s-sub">Destination for verified .app bundles</div>
+      </div>
+      <div class="seg" id="segInstallScope">
+        <button data-scope="system">/Applications</button>
+        <button data-scope="user">~/Applications</button>
+      </div>
+    </div>
+    <div class="s-row">
+      <div>
+        <div class="s-label">Launch at Login</div>
+        <div class="s-sub">Start quietly in the macOS Menu Bar</div>
+      </div>
+      <button class="sw" id="swLoginItem"></button>
+    </div>
+    <div class="s-row">
+      <div>
+        <div class="s-label">Keep Running in Menu Bar</div>
+        <div class="s-sub">Hide to Menu Bar when closing the window</div>
+      </div>
+      <button class="sw" id="swKeepTray"></button>
+    </div>
+    <div class="s-row">
+      <div>
+        <div class="s-label">Check Updates on Launch</div>
+        <div class="s-sub">Query GitHub Releases & SHA256SUMS.txt</div>
+      </div>
+      <button class="sw" id="swAutoCheck"></button>
+    </div>
+    <div style="padding-top:10px;border-top:1px solid var(--ac-line);display:flex;justify-content:space-between;font:10.5px var(--ms-font-mono);color:var(--ac-faint)">
+      <span id="aboutVersion">MACSUITES v0.1.0</span>
+      <span>MACSUITES-FOUNDATION</span>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Uninstall Modal -->
+<div class="modal" id="confirmModal" style="width:380px">
+  <div class="modal-head"><span id="confirmTitle">Move App to Trash?</span></div>
+  <div class="modal-body">
+    <p id="confirmBody" style="margin:0;font-size:12.5px;color:var(--ac-muted);line-height:1.5"></p>
+    <div style="display:flex;justify-content:flex-end;gap:8px">
+      <button class="ac-btn" id="btnCancelConfirm">Cancel</button>
+      <button class="ac-btn danger" id="btnDoUninstall">Move to Trash</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const send = (payload) => {
+    if (window.ipc && typeof window.ipc.postMessage === 'function') {
+      window.ipc.postMessage(JSON.stringify(payload));
+    }
+  };
+
+  const INITIAL_STATE = /*__MACSUITES_INITIAL_STATE__*/null;
+  const ICONS = /*__MACSUITES_ICONS__*/{};
+
+  let state = INITIAL_STATE;
+  let activeFilter = 'all';
+  let activeSort = 'default';
+  let searchQuery = '';
+  let viewMode = (INITIAL_STATE && INITIAL_STATE.settings && INITIAL_STATE.settings.view_mode) || 'grid';
+  let selectedAppId = null;
+  let bellOpen = false;
+  let settingsOpen = false;
+  let confirmUninstallApp = null;
+  let lastToastId = 0;
+  let toastTimer = null;
+
+  const mqDark = window.matchMedia('(prefers-color-scheme: dark)');
+  mqDark.addEventListener('change', () => applyTheme());
+
+  const esc = (s) => String(s ?? '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  function fmtDate(iso) {
+    if (!iso) return null;
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return iso.slice(0, 10);
+    return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  function twoToneName(app) {
+    const tone = document.documentElement.getAttribute('data-tone') === 'light' ? app.accent_light : app.accent_dark;
+    if (app.name.startsWith('Mac') && app.name.length > 3) {
+      return `Mac<span style="color:${tone}">${esc(app.name.slice(3))}</span>`;
+    }
+    return `<span style="color:${tone}">${esc(app.name)}</span>`;
+  }
+
+  function iconTag(app, cls = 'real-icon') {
+    const src = ICONS[app.id];
+    if (src) return `<img class="${cls}" src="${src}" alt="${esc(app.name)} icon">`;
+    return `<div class="${cls}" style="background:${app.accent_light};border-radius:12px"></div>`;
+  }
+
+  function statusBadge(app) {
+    if (app.job) return `<span class="ac-status info">${esc(app.job.phase).toUpperCase()}…</span>`;
+    if (app.status === 'update_available') return `<span class="ac-status warn">UPDATE AVAILABLE</span>`;
+    if (app.installed) {
+      return app.installed.is_running
+        ? `<span class="ac-status ok"><span class="live-dot"></span>INSTALLED · RUNNING</span>`
+        : `<span class="ac-status ok">INSTALLED · UP TO DATE</span>`;
+    }
+    return `<span class="ac-status info">AVAILABLE TO INSTALL</span>`;
+  }
+
+  function versionLine(app) {
+    const inst = app.installed ? app.installed.version : null;
+    const lat = app.latest ? app.latest.clean_version : null;
+    const dt = app.latest ? fmtDate(app.latest.published_at) : null;
+    if (app.status === 'update_available' && inst && lat) {
+      return `${inst} installed → ${lat} released${dt ? ' · ' + dt : ''}`;
+    }
+    if (inst) {
+      return `Version ${inst}${dt ? ' · ' + dt : ' · Local build'}`;
+    }
+    if (lat) {
+      return `Version ${lat}${dt ? ' · ' + dt : ''}`;
+    }
+    return 'No GitHub release published yet';
+  }
+
+  function primaryButton(app, grow = true) {
+    const g = grow ? ' grow' : '';
+    if (app.job) return `<button class="ac-btn danger${g}" data-action="cancel" data-id="${app.id}">CANCEL</button>`;
+    if (app.status === 'update_available' && app.latest) {
+      return `<button class="ac-btn solid${g}" data-action="install" data-id="${app.id}">UPDATE TO ${esc(app.latest.clean_version)}</button>`;
+    }
+    if (app.installed) {
+      return `<button class="ac-btn${g}" data-action="open" data-id="${app.id}">OPEN</button>`;
+    }
+    if (app.latest && app.latest.asset_name) {
+      return `<button class="ac-btn solid${g}" data-action="install" data-id="${app.id}">INSTALL</button>`;
+    }
+    return `<button class="ac-btn${g}" data-action="releases" data-id="${app.id}">GITHUB RELEASES</button>`;
+  }
+
+  function applyTheme() {
+    if (!state) return;
+    const t = state.settings.theme;
+    const tone = t.appearance === 'system' ? (mqDark.matches ? 'dark' : 'light') : t.appearance;
+    document.documentElement.setAttribute('data-tone', tone);
+    document.documentElement.setAttribute('data-surface', t.surface);
+    document.documentElement.style.setProperty('--ms-op', String(t.opacity));
+  }
+
+  function filteredApps() {
+    if (!state) return [];
+    const q = searchQuery.trim().toLowerCase();
+    let list = state.apps.map((a, idx) => ({ ...a, _idx: idx + 1 })).filter((app) => {
+      if (activeFilter === 'installed' && !app.installed) return false;
+      if (activeFilter === 'updates' && app.status !== 'update_available') return false;
+      if (activeFilter === 'available' && app.installed) return false;
+      if (q) {
+        const hay = `${app.name} ${app.tagline} ${app.category} ${app.bundle_id}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    if (activeSort === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
+    else if (activeSort === 'category') list.sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
+    else if (activeSort === 'status') {
+      const rank = { working: 0, update_available: 1, installed: 2, not_installed: 3 };
+      list.sort((a, b) => (rank[a.status] ?? 9) - (rank[b.status] ?? 9) || a.name.localeCompare(b.name));
+    }
+    return list;
+  }
+
+  function render() {
+    if (!state) return;
+    applyTheme();
+
+    const installedCount = state.apps.filter((a) => a.installed).length;
+    const updates = state.apps.filter((a) => a.status === 'update_available');
+    const availCount = state.apps.length - installedCount;
+
+    document.getElementById('cntAll').textContent = String(state.apps.length);
+    document.getElementById('cntInstalled').textContent = String(installedCount);
+    document.getElementById('cntUpdates').textContent = String(updates.length);
+    document.getElementById('cntAvailable').textContent = String(availCount);
+    document.getElementById('tabUpdates').classList.toggle('has-updates', updates.length > 0);
+
+    const topBtn = document.getElementById('btnTopAction');
+    if (updates.length > 0) {
+      topBtn.textContent = `UPDATE ALL (${updates.length})`;
+      topBtn.classList.remove('muted-cta');
+      topBtn.dataset.mode = 'update_all';
+    } else {
+      topBtn.textContent = state.checking_updates ? 'CHECKING…' : 'CHECK UPDATES';
+      topBtn.classList.add('muted-cta');
+      topBtn.dataset.mode = 'refresh';
+    }
+
+    document.getElementById('btnRefresh').classList.toggle('spinning', state.checking_updates);
+    document.getElementById('btnViewGrid').classList.toggle('active', viewMode === 'grid');
+    document.getElementById('btnViewTable').classList.toggle('active', viewMode === 'table');
+
+    const badge = document.getElementById('bellBadge');
+    if (state.unread_notices > 0) {
+      badge.style.display = 'block';
+      badge.textContent = String(state.unread_notices);
+    } else {
+      badge.style.display = 'none';
+    }
+
+    const pinned = state.notices.find((n) => n.pinned_banner);
+    const bannerEl = document.getElementById('foundationBanner');
+    if (pinned && !state.settings.dismissed_banner) {
+      bannerEl.style.display = 'flex';
+      document.getElementById('bannerTitle').textContent = pinned.title;
+      document.getElementById('bannerBody').textContent = pinned.body;
+    } else {
+      bannerEl.style.display = 'none';
+    }
+
+    document.getElementById('footerLeft').textContent =
+      `${installedCount} OF ${state.apps.length} INSTALLED · GITHUB`;
+    document.getElementById('footerArch').textContent =
+      `INSTALLING FOR MACOS · ${state.arch.toUpperCase()}`;
+
+    const apps = filteredApps();
+    document.getElementById('visibleCountLabel').textContent = `${apps.length} APP${apps.length === 1 ? '' : 'S'}`;
+
+    const root = document.getElementById('catalogRoot');
+    if (apps.length === 0) {
+      root.innerHTML = `<div class="empty-box">NO APPS MATCH THIS FILTER</div>`;
+    } else if (viewMode === 'grid') {
+      const cols = window.innerWidth <= 580 ? 1 : (window.innerWidth <= 900 ? 2 : 3);
+      const rem = apps.length % cols;
+      const fillers = rem === 0 ? '' : '<div class="ac-grid-filler"></div>'.repeat(cols - rem);
+      root.innerHTML = `<div class="ac-grid">${apps.map(renderCard).join('')}${fillers}</div>`;
+    } else {
+      root.innerHTML = renderTable(apps);
+    }
+
+    renderBell();
+    renderSettings();
+    if (selectedAppId) {
+      const app = state.apps.find((a) => a.id === selectedAppId);
+      if (app) renderDrawer(app);
+    }
+    if (state.toast && state.toast.id !== lastToastId) {
+      lastToastId = state.toast.id;
+      showToast(state.toast.text, state.toast.is_error);
+    }
+  }
+
+  function renderCard(app) {
+    const num = String(app._idx).padStart(2, '0');
+    const prog = app.job
+      ? `<div class="prog-wrap">
+           <div class="prog-text">${esc(app.job.message)}</div>
+           <div class="prog-track"><div class="prog-fill" style="width:${Math.round((app.job.fraction ?? 0.25) * 100)}%"></div></div>
+         </div>`
+      : '';
+
+    return `
+      <article class="ac-card" data-open-drawer="${app.id}">
+        <div class="ac-card-bar" data-stop-drawer="true">
+          <span class="card-num" style="background:${app.accent_dark}">${num}</span>
+          <div class="card-links">
+            <button class="mono-link" data-action="open-url" data-url="${esc(app.repo_url)}">GITHUB ↗</button>
+          </div>
+        </div>
+        <div class="ac-card-body">
+          <div class="card-hero">
+            ${iconTag(app, 'real-icon')}
+            <div style="min-width:0;flex:1">
+              <h3 class="app-title">${twoToneName(app)}</h3>
+              <p class="app-tagline">${esc(app.tagline)}</p>
+              <p class="app-subline">${esc(app.category)} · ${esc(app.foundation_stage)}</p>
+            </div>
+          </div>
+
+          <div class="status-row">${statusBadge(app)}</div>
+          <div class="ver-line">${esc(versionLine(app))}</div>
+          ${prog}
+
+          <div class="card-foot" data-stop-drawer="true">
+            ${primaryButton(app, true)}
+            <button class="ac-btn square" data-action="details" data-id="${app.id}" title="Details, Release Notes & Options">···</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderTable(apps) {
+    const rows = apps.map((app) => {
+      const inst = app.installed ? app.installed.version : '—';
+      const lat = app.latest ? app.latest.clean_version : '—';
+      const dt = app.latest ? (fmtDate(app.latest.published_at) || '—') : '—';
+      return `
+        <tr data-open-drawer="${app.id}">
+          <td>
+            <div class="tbl-app">
+              ${iconTag(app, 'tbl-icon')}
+              <div>
+                <div style="font-size:14px;font-weight:720;color:var(--ac-ink-strong)">${twoToneName(app)}</div>
+                <div style="font-size:11.5px;color:var(--ac-muted)">${esc(app.tagline)}</div>
+              </div>
+            </div>
+          </td>
+          <td style="font-size:12px;color:var(--ac-muted)">${esc(app.category)}</td>
+          <td>${statusBadge(app)}</td>
+          <td style="font:11.5px var(--ms-font-mono);white-space:nowrap">${esc(inst)}</td>
+          <td style="font:11.5px var(--ms-font-mono);white-space:nowrap;color:${app.status === 'update_available' ? 'var(--ac-warn-fg)' : 'inherit'}">${esc(lat)}</td>
+          <td style="font-size:11.8px;color:var(--ac-muted);white-space:nowrap">${esc(dt)}</td>
+          <td data-stop-drawer="true" style="text-align:right;white-space:nowrap">
+            <div style="display:inline-flex;gap:6px">
+              ${primaryButton(app, false)}
+              <button class="ac-btn square" data-action="details" data-id="${app.id}">···</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+    return `
+      <div class="ac-table-wrap">
+        <table class="ac-table">
+          <thead>
+            <tr>
+              <th>APP</th><th>CATEGORY</th><th>STATUS</th><th>INSTALLED</th><th>LATEST</th><th>RELEASED</th><th></th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function renderDrawer(app) {
+    document.getElementById('drawerHeader').innerHTML = `
+      ${iconTag(app, 'real-icon')}
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <div class="app-title">${twoToneName(app)}</div>
+          <button class="ac-btn square" id="btnCloseDrawer" style="height:26px;width:26px">✕</button>
+        </div>
+        <div style="margin-top:6px">${statusBadge(app)}</div>
+      </div>
+    `;
+
+    const sha = app.latest && app.latest.sha256_verified_available
+      ? 'SHA256SUMS.txt verified'
+      : (app.latest ? 'GitHub Release' : 'Awaiting first release');
+
+    const notes = app.latest && app.latest.body && app.latest.body.trim()
+      ? app.latest.body.trim()
+      : 'No GitHub release notes published yet. Once a release with a macOS .dmg and SHA256SUMS.txt is published, MacSuites will detect and install updates in one click.';
+
+    document.getElementById('drawerBody').innerHTML = `
+      <div>
+        <h4 class="sec-h">Overview</h4>
+        <p style="margin:0;font-size:12.5px;line-height:1.52;color:var(--ac-ink)">${esc(app.description)}</p>
+      </div>
+      <div>
+        <h4 class="sec-h">Highlights</h4>
+        <ul style="margin:0;padding-left:17px;font-size:12.2px;display:flex;flex-direction:column;gap:4px">
+          ${app.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}
+        </ul>
+      </div>
+      <div>
+        <h4 class="sec-h">Bundle & Release</h4>
+        <div class="kv">
+          <span class="kv-k">Bundle ID</span><span class="kv-v">${esc(app.bundle_id)}</span>
+          <span class="kv-k">Repository</span><span class="kv-v">${esc(app.repo)}</span>
+          <span class="kv-k">Installed</span><span class="kv-v">${app.installed ? esc(`v${app.installed.version} · ${app.installed.path}`) : 'Not installed'}</span>
+          <span class="kv-k">Integrity</span><span class="kv-v">${esc(sha)}</span>
+        </div>
+      </div>
+      <div>
+        <h4 class="sec-h">Release Notes</h4>
+        <div class="notes-box">${esc(notes)}</div>
+      </div>
+    `;
+
+    document.getElementById('drawerFooter').innerHTML = `
+      ${primaryButton(app, false)}
+      ${app.installed && app.installed.is_running ? `<button class="ac-btn" data-action="quit" data-id="${app.id}">QUIT</button>` : ''}
+      ${app.installed ? `<button class="ac-btn" data-action="reveal" data-id="${app.id}">FINDER</button>` : ''}
+      <span style="flex:1"></span>
+      ${app.installed ? `<button class="ac-btn danger" data-action="confirm-uninstall" data-id="${app.id}">UNINSTALL</button>` : ''}
+    `;
+    document.getElementById('btnCloseDrawer').addEventListener('click', closeOverlays);
+  }
+
+  function renderBell() {
+    const list = document.getElementById('popoverList');
+    if (!state || state.notices.length === 0) {
+      list.innerHTML = `<div style="padding:18px;text-align:center;color:var(--ac-faint);font:11px var(--ms-font-mono)">NO ANNOUNCEMENTS</div>`;
+      return;
+    }
+    list.innerHTML = state.notices.map((n) => `
+      <div class="notice-item ${n.read ? '' : 'unread'}">
+        <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px">
+          <div style="font-weight:700;font-size:12.5px;color:var(--ac-ink-strong)">${esc(n.title)}</div>
+          <button class="strip-close" data-action="dismiss-notice" data-id="${esc(n.id)}">✕</button>
+        </div>
+        <p style="margin:0;font-size:11.8px;line-height:1.48;color:var(--ac-muted)">${esc(n.body)}</p>
+      </div>
+    `).join('');
+  }
+
+  function renderSettings() {
+    if (!state) return;
+    const s = state.settings;
+    document.querySelectorAll('#segSurface button').forEach((b) => b.classList.toggle('active', b.dataset.surface === s.theme.surface));
+    document.querySelectorAll('#segAppearance button').forEach((b) => b.classList.toggle('active', b.dataset.appearance === s.theme.appearance));
+    document.querySelectorAll('#segInstallScope button').forEach((b) => b.classList.toggle('active', b.dataset.scope === s.install_scope));
+    const pct = Math.round(s.theme.opacity * 100);
+    document.getElementById('opacityRange').value = String(pct);
+    document.getElementById('opacityVal').textContent = `${pct}%`;
+    document.getElementById('swLoginItem').classList.toggle('on', Boolean(state.login_item_enabled));
+    document.getElementById('swKeepTray').classList.toggle('on', Boolean(s.keep_in_menu_bar));
+    document.getElementById('swAutoCheck').classList.toggle('on', Boolean(s.auto_check_updates));
+    document.getElementById('aboutVersion').textContent = `MACSUITES v${state.launcher_version}`;
+  }
+
+  function syncOverlays() {
+    const modal = Boolean(selectedAppId || settingsOpen || confirmUninstallApp);
+    document.getElementById('backdrop').classList.toggle('open', modal);
+    document.getElementById('detailsDrawer').classList.toggle('open', Boolean(selectedAppId));
+    document.getElementById('settingsModal').classList.toggle('open', settingsOpen);
+    document.getElementById('confirmModal').classList.toggle('open', Boolean(confirmUninstallApp));
+    document.getElementById('bellPopover').classList.toggle('open', bellOpen);
+    document.getElementById('btnBell').classList.toggle('active', bellOpen);
+  }
+
+  function openDrawer(id) {
+    selectedAppId = id;
+    bellOpen = false;
+    settingsOpen = false;
+    confirmUninstallApp = null;
+    syncOverlays();
+    const app = state && state.apps.find((a) => a.id === id);
+    if (app) renderDrawer(app);
+  }
+
+  function closeOverlays() {
+    selectedAppId = null;
+    bellOpen = false;
+    settingsOpen = false;
+    confirmUninstallApp = null;
+    syncOverlays();
+  }
+
+  function showToast(text, isErr) {
+    const el = document.getElementById('toast');
+    el.textContent = text;
+    el.classList.toggle('error', Boolean(isErr));
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 4000);
+  }
+
+  document.getElementById('titlebar').addEventListener('mousedown', (e) => {
+    if (e.button === 0 && !e.target.closest('button, input, select')) send({ cmd: 'window_drag' });
+  });
+  document.getElementById('btnRefresh').addEventListener('click', () => send({ cmd: 'refresh' }));
+  document.getElementById('btnTopAction').addEventListener('click', (e) => {
+    if (e.currentTarget.dataset.mode === 'update_all' && state) {
+      state.apps.filter((a) => a.status === 'update_available').forEach((a) => {
+        send({ cmd: 'install_app', app_id: a.id, tag: null });
+      });
+    } else {
+      send({ cmd: 'refresh' });
+    }
+  });
+  document.getElementById('btnFooterGithub').addEventListener('click', () => {
+    send({ cmd: 'open_url', url: 'https://github.com/skyjuice' });
+  });
+  document.getElementById('btnBell').addEventListener('click', (e) => {
+    e.stopPropagation();
+    bellOpen = !bellOpen;
+    if (bellOpen) { selectedAppId = null; settingsOpen = false; send({ cmd: 'mark_notices_read' }); }
+    syncOverlays();
+  });
+  document.getElementById('btnSettings').addEventListener('click', () => {
+    settingsOpen = !settingsOpen;
+    bellOpen = false;
+    selectedAppId = null;
+    syncOverlays();
+  });
+  document.getElementById('btnCloseSettings').addEventListener('click', closeOverlays);
+  document.getElementById('btnDismissBanner').addEventListener('click', () => {
+    if (state) { state.settings.dismissed_banner = true; render(); }
+    send({ cmd: 'dismiss_banner' });
+  });
+  document.getElementById('backdrop').addEventListener('click', closeOverlays);
+  document.addEventListener('click', (e) => {
+    if (bellOpen && !e.target.closest('#bellPopover') && !e.target.closest('#btnBell')) {
+      bellOpen = false;
+      syncOverlays();
+    }
+  });
+
+  document.getElementById('filterPills').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-filter]');
+    if (!b) return;
+    activeFilter = b.dataset.filter;
+    document.querySelectorAll('#filterPills .filter-tab').forEach((p) => p.classList.toggle('active', p === b));
+    render();
+  });
+  document.getElementById('searchInput').addEventListener('input', (e) => { searchQuery = e.target.value; render(); });
+  document.getElementById('sortSelect').addEventListener('change', (e) => { activeSort = e.target.value; render(); });
+  document.getElementById('btnViewGrid').addEventListener('click', () => {
+    viewMode = 'grid';
+    send({ cmd: 'set_view_mode', value: 'grid' });
+    render();
+  });
+  document.getElementById('btnViewTable').addEventListener('click', () => {
+    viewMode = 'table';
+    send({ cmd: 'set_view_mode', value: 'table' });
+    render();
+  });
+
+  document.getElementById('segSurface').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-surface]');
+    if (b) { if (state) { state.settings.theme.surface = b.dataset.surface; render(); } send({ cmd: 'set_surface', value: b.dataset.surface }); }
+  });
+  document.getElementById('segAppearance').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-appearance]');
+    if (b) { if (state) { state.settings.theme.appearance = b.dataset.appearance; render(); } send({ cmd: 'set_appearance', value: b.dataset.appearance }); }
+  });
+  document.getElementById('segInstallScope').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-scope]');
+    if (b) { if (state) { state.settings.install_scope = b.dataset.scope; render(); } send({ cmd: 'set_install_scope', value: b.dataset.scope }); }
+  });
+  document.getElementById('opacityRange').addEventListener('input', (e) => {
+    const val = Number(e.target.value) / 100;
+    document.getElementById('opacityVal').textContent = `${e.target.value}%`;
+    document.documentElement.style.setProperty('--ms-op', String(val));
+    send({ cmd: 'set_opacity', value: val });
+  });
+  document.getElementById('swLoginItem').addEventListener('click', () => {
+    if (state) send({ cmd: 'set_login_item', value: !state.login_item_enabled });
+  });
+  document.getElementById('swKeepTray').addEventListener('click', () => {
+    if (state) send({ cmd: 'set_keep_in_menu_bar', value: !state.settings.keep_in_menu_bar });
+  });
+  document.getElementById('swAutoCheck').addEventListener('click', () => {
+    if (state) send({ cmd: 'set_auto_check', value: !state.settings.auto_check_updates });
+  });
+
+  document.getElementById('btnCancelConfirm').addEventListener('click', () => { confirmUninstallApp = null; syncOverlays(); });
+  document.getElementById('btnDoUninstall').addEventListener('click', () => {
+    if (confirmUninstallApp) {
+      send({ cmd: 'uninstall_app', app_id: confirmUninstallApp.id });
+      confirmUninstallApp = null;
+      syncOverlays();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    const act = e.target.closest('[data-action]');
+    if (act) {
+      e.stopPropagation();
+      const action = act.dataset.action;
+      const id = act.dataset.id;
+      if (action === 'open') send({ cmd: 'open_app', app_id: id });
+      else if (action === 'quit') send({ cmd: 'quit_app', app_id: id });
+      else if (action === 'reveal') send({ cmd: 'reveal_app', app_id: id });
+      else if (action === 'install') send({ cmd: 'install_app', app_id: id, tag: null });
+      else if (action === 'cancel') send({ cmd: 'cancel_job', app_id: id });
+      else if (action === 'details') openDrawer(id);
+      else if (action === 'releases') {
+        const app = state && state.apps.find((a) => a.id === id);
+        if (app) send({ cmd: 'open_url', url: app.releases_url });
+      } else if (action === 'open-url') send({ cmd: 'open_url', url: act.dataset.url });
+      else if (action === 'dismiss-notice') send({ cmd: 'dismiss_notice', id });
+      else if (action === 'confirm-uninstall') {
+        const app = state && state.apps.find((a) => a.id === id);
+        if (app) {
+          confirmUninstallApp = app;
+          selectedAppId = null;
+          document.getElementById('confirmTitle').textContent = `MOVE ${app.name.toUpperCase()} TO TRASH?`;
+          document.getElementById('confirmBody').textContent = `${app.name}.app will be quit if running and moved to the macOS Trash. Your app settings are preserved.`;
+          syncOverlays();
+        }
+      }
+      return;
+    }
+    if (e.target.closest('[data-stop-drawer="true"]')) return;
+    const card = e.target.closest('[data-open-drawer]');
+    if (card) openDrawer(card.dataset.openDrawer);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      document.getElementById('searchInput').focus();
+    } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'r') {
+      e.preventDefault();
+      send({ cmd: 'refresh' });
+    } else if (e.key === 'Escape') {
+      closeOverlays();
+    }
+  });
+  window.addEventListener('resize', () => render());
+
+  window.__macsuitesOnState = (next) => {
+    state = next;
+    if (next && next.settings && next.settings.view_mode) viewMode = next.settings.view_mode;
+    render();
+  };
+  window.__macsuitesFocusApp = (id) => openDrawer(id);
+
+  if (state) render();
+  send({ cmd: 'ready' });
+})();
+</script>
+</body>
+</html>

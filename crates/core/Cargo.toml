@@ -1,0 +1,12 @@
+[package]
+name = "macsuites-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Pure catalog, release parsing, checksum matching, status state machine, and notices for MacSuites Launcher"
+
+[dependencies]
+semver.workspace = true
+serde.workspace = true

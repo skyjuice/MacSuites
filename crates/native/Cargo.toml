@@ -1,0 +1,18 @@
+[package]
+name = "macsuites-native"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "macOS native app detection, GitHub Releases fetcher, SHA-256 verified DMG installer, and launcher engine"
+
+[dependencies]
+dirs.workspace = true
+macsuites-core.workspace = true
+macsuites-foundation.workspace = true
+plist.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true

@@ -1,0 +1,56 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/foundation",
+    "crates/core",
+    "crates/native",
+    "apps/macsuites",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["kimi"]
+license = "MIT"
+repository = "https://github.com/skyjuice/MacSuites"
+
+[workspace.dependencies]
+macsuites-foundation = { path = "crates/foundation" }
+macsuites-core = { path = "crates/core" }
+macsuites-native = { path = "crates/native" }
+
+dirs = "6.0"
+objc2 = "0.5"
+objc2-app-kit = { version = "0.2", features = [
+    "NSApplication",
+    "NSAppearance",
+    "NSColor",
+    "NSGraphics",
+    "NSMenu",
+    "NSMenuItem",
+    "NSResponder",
+    "NSRunningApplication",
+    "NSView",
+    "NSVisualEffectView",
+    "NSWindow",
+] }
+objc2-foundation = { version = "0.2", features = [
+    "NSArray",
+    "NSGeometry",
+    "NSString",
+] }
+plist = "1.7"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+semver = { version = "1.0", features = ["serde"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+tao = "0.30"
+tray-icon = "0.19"
+wry = "0.47"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
