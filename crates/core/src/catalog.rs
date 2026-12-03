@@ -174,8 +174,8 @@ pub const SUITE_APPS: &[SuiteApp] = &[
     SuiteApp {
         id: "macfiles",
         name: "MacFiles",
-        tagline: "Dual-pane Liquid Glass commander & SharePoint/OneDrive bridge",
-        description: "Native macOS Liquid Glass dual-pane file commander (FileZilla+) with directory diff & smart sync, batch-first Inbound Inbox, configurable multi-AI launchers (Antigravity, Claude Code, Codex, OpenCode), live FileProvider cloud sync status, and verified Windows → Server handoff scripts.",
+        tagline: "Dual-pane Liquid Glass commander & dynamic multi-cloud bridge",
+        description: "Native macOS Liquid Glass dual-pane file commander (FileZilla+) with deep breadcrumb drill-downs, directory diff & smart sync, categorized linked projects, dynamic multi-cloud detection & custom online storages (Google Drive, SharePoint, OneDrive, iCloud, Dropbox, NAS), batch Inbound Inbox, configurable multi-AI launchers, and verified Windows → Server handoff scripts.",
         category: AppCategory::Productivity,
         repo: "skyjuice/MacFiles",
         bundle_name: "MacFiles",
@@ -184,9 +184,9 @@ pub const SUITE_APPS: &[SuiteApp] = &[
         accent_light: "#0D9488",
         accent_dark: "#2DD4BF",
         highlights: &[
-            "Dual-pane commander with tabs, drag-and-drop, directory diff & smart sync",
-            "Airtight SharePoint/OneDrive bridge with SHA-256 manifests & Windows .ps1 handoff",
-            "Compact batch Inbound Inbox & configurable AI launchers (Antigravity, Codex, OpenCode, Claude)",
+            "Dual-pane commander with tabs, interactive deep breadcrumb drill-downs, directory diff & smart sync",
+            "Dynamic multi-cloud bridge (Google Drive, SharePoint, OneDrive, iCloud, Dropbox & custom) with SHA-256 & Windows .ps1 handoff",
+            "Categorized linked projects, collapsible sidebar management, batch Inbound Inbox & configurable AI launchers",
         ],
         foundation_stage: "Liquid Glass Foundation",
     },
